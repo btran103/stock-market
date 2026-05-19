@@ -1,0 +1,92 @@
+<h2>Create Stock Form</h2>
+
+<div *ngIf="message">
+  {{ message }}
+</div>
+
+<form
+  (ngSubmit)="createStock(stockForm)"
+  #stockForm="ngForm"
+>
+
+  <!-- Stock Name -->
+  <div>
+    <label>Stock Name</label>
+
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="stock.name"
+      required
+    >
+  </div>
+
+  <!-- Stock Code -->
+  <div>
+    <label>Stock Code</label>
+
+    <input
+      type="text"
+      name="code"
+      [(ngModel)]="stock.code"
+      required
+    >
+  </div>
+
+  <!-- Price -->
+  <div>
+    <label>Price</label>
+
+    <input
+      type="number"
+      name="price"
+      [(ngModel)]="stock.price"
+      required
+    >
+  </div>
+
+  <!-- Previous Price -->
+  <div>
+    <label>Previous Price</label>
+
+    <input
+      type="number"
+      name="previousPrice"
+      [(ngModel)]="stock.previousPrice"
+      required
+    >
+  </div>
+
+  <!-- Exchange -->
+  <div>
+    <label>Exchange</label>
+
+    <select
+      name="exchange"
+      [(ngModel)]="stock.exchange"
+    >
+
+      <option value="NASDAQ">
+        NASDAQ
+      </option>
+
+      <option value="NYSE">
+        NYSE
+      </option>
+
+      <option value="OTHER">
+        OTHER
+      </option>
+
+    </select>
+  </div>
+
+  <button type="submit">
+    Create
+  </button>
+
+</form>
+
+<h4>
+  Stock Name is {{ stock | json }}
+</h4>

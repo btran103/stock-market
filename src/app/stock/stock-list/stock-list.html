@@ -1,0 +1,7 @@
+<div class="stock-container">
+  <app-stock-item
+      *ngFor="let stock of stocks | async"
+      [stock]="stock"
+      (toggleFavorite)="onToggleFavorite($event)">
+  </app-stock-item>
+</div>
